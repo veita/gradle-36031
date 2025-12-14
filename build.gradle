@@ -1,0 +1,21 @@
+
+import java.nio.file.Files
+import java.nio.file.Path
+
+
+def dmgDir = 'dmg'
+
+
+tasks.register('mkdmg', Sync) {
+    description = 'Create a macOS DMG directory structure.'
+
+    into(dmgDir)
+
+    from('src/main/resources')
+
+    doLast {
+        // the real and dangerous case has Path.of('/Applications')) as second parameter
+        Files.createSymbolicLink(Path.of(dmgDir, 'Applications'), Path.of('../Applications'))
+        println "DMG contents copied to ${dmgDir} directory."
+    }
+}
